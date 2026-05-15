@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akshat Amitra Singh — Marketplace Growth Specialist</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f5f0e8;
+      --bg2: #fffdf7;
+      --dark: #0f0a00;
+      --card: #ffffff;
+      --orange: #ff5c00;
+      --orange2: #ff8c00;
+      --gold: #e8a020;
+      --gold2: #ffc94a;
+      --teal: #00c9b1;
+      --blue: #1a6fff;
+      --pink: #ff3d7f;
+      --text: #1a1200;
+      --muted: #7a6b50;
+      --border: rgba(0, 0, 0, 0.08);
+      --shadow: 0 4px 40px rgba(255, 92, 0, 0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cabinet Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CURSOR */
+    #cur {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--orange);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width .3s, height .3s, background .3s;
+    }
+
+    #cur-ring {
+      position: fixed;
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--orange);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform .14s ease-out, width .3s, height .3s;
+    }
+
+    body:hover #cur {
+      opacity: 1;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      padding: 1rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(245, 240, 232, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--orange);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    .nav-cta {
+      padding: .6rem 1.5rem;
+      background: var(--orange);
+      color: #fff;
+      border-radius: 2rem;
+      font-size: .85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+      letter-spacing: .01em;
+    }
+
+    .nav-cta:hover {
+      background: var(--orange2);
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 3rem 4rem;
+      gap: 3rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: rgba(255, 92, 0, 0.08);
+      border: 1.5px solid rgba(255, 92, 0, 0.25);
+      padding: .4rem 1.1rem;
+      border-radius: 2rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-eyebrow span {
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .hero-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: .5;
+        transform: scale(1.4);
+      }
+    }
+
+    .hero-name {
+      font-family: 'Clash Display', sans-serif;
+      font-size: clamp(3.2rem, 6vw, 5.8rem);
+      font-weight: 700;
+      line-height: .95;
+      letter-spacing: -.03em;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .hero-name .accent {
+      color: var(--orange);
+    }
+
+    .hero-title {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .hero-title strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .hero-desc {
+      font-size: .97rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+      max-width: 500px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-a {
+      padding: .85rem 2rem;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 700;
+      border-radius: .6rem;
+      font-size: .92rem;
+      text-decoration: none;
+      transition: all .2s;
+      display: inline-block;
+      letter-spacing: .01em;
+      box-shadow: 0 6px 24px rgba(255, 92, 0, 0.3);
+    }
+
+    .btn-a:hover {
+      background: var(--orange2);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(255, 92, 0, 0.4);
+    }
+
+    .btn-b {
+      padding: .85rem 2rem;
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      border-radius: .6rem;
+      font-size: .92rem;
+      text-decoration: none;
+      border: 2px solid var(--border);
+      transition: all .2s;
+      display: inline-block;
+    }
+
+    .btn-b:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .hm {
+      border-left: 3px solid var(--orange);
+      padding-left: 1rem;
+    }
+
+    .hm-num {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .hm-label {
+      font-size: .75rem;
+      color: var(--muted);
+      margin-top: .1rem;
+      line-height: 1.3;
+    }
+
+    /* HERO PHOTO */
+    .hero-right {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 420px;
+      height: 540px;
+    }
+
+    .photo-bg-shape {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      right: -20px;
+      bottom: -20px;
+      background: linear-gradient(135deg, var(--orange) 0%, var(--gold2) 100%);
+      border-radius: 2rem;
+      z-index: 0;
+    }
+
+    .photo-main {
+      position: absolute;
+      inset: 0;
+      border-radius: 2rem;
+      overflow: hidden;
+      border: 4px solid #fff;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      z-index: 1;
+      background: #e8d5b0;
+    }
+
+    .photo-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #f5e6c8 0%, #e8d5b0 100%);
+      gap: .75rem;
+    }
+
+    .photo-placeholder-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--gold2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Clash Display', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .photo-placeholder p {
+      font-size: .85rem;
+      color: var(--muted);
+      text-align: center;
+      max-width: 200px;
+      line-height: 1.5;
+    }
+
+    .photo-badge {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      z-index: 2;
+      background: #fff;
+      border-radius: 1rem;
+      padding: .85rem 1.25rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      border: 2px solid rgba(255, 92, 0, 0.15);
+    }
+
+    .pb-icon {
+      font-size: 1.5rem;
+    }
+
+    .pb-num {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .pb-label {
+      font-size: .7rem;
+      color: var(--muted);
+    }
+
+    .photo-badge2 {
+      position: absolute;
+      top: -16px;
+      left: -16px;
+      z-index: 2;
+      background: var(--orange);
+      border-radius: 1rem;
+      padding: .75rem 1.1rem;
+      box-shadow: 0 8px 30px rgba(255, 92, 0, 0.35);
+      color: #fff;
+      text-align: center;
+    }
+
+    .pb2-num {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .pb2-label {
+      font-size: .65rem;
+      opacity: .85;
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      background: var(--orange);
+      padding: .85rem 0;
+      overflow: hidden;
+      border-top: 2px solid rgba(0, 0, 0, .05);
+      border-bottom: 2px solid rgba(0, 0, 0, .05);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      white-space: nowrap;
+      animation: marquee 25s linear infinite;
+    }
+
+    .marquee-track span {
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .marquee-track span::after {
+      content: '✦';
+      opacity: .6;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* SECTION BASE */
+    .sw {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 5.5rem 3rem;
+    }
+
+    .sec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 700;
+      margin-bottom: .75rem;
+    }
+
+    .sec-label::before {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    .sec-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: .75rem;
+      color: var(--dark);
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    /* ABOUT */
+    #about-sec {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+
+    #about-sec {
+      width: 100%;
+      background: #fffdf7;
+      padding: 120px 0;
+    }
+
+    #about-sec .sw {
+      max-width: 100%;
+      padding: 0 8%;
+    }
+
+    .about-grid {
+      display: block;
+      width: 100%;
+      margin-top: 60px;
+    }
+
+    .about-text {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .about-text p {
+      font-size: 22px;
+      line-height: 1.9;
+      max-width: 100%;
+      margin-bottom: 30px;
+    }
+
+    .about-expertise {
+      margin-top: 60px;
+    }
+
+    .ae-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .ae-item {
+      padding: 28px;
+      font-size: 18px;
+      border-radius: 18px;
+    }
+
+    .about-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .ap {
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 3px solid #fff;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .ap img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .ap-placeholder {
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(135deg, #f5e6c8, #e8d5b0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ap-placeholder span {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: rgba(255, 92, 0, 0.3);
+    }
+
+    .ap.tall {
+      grid-row: span 2;
+    }
+
+    .ap.tall img,
+    .ap.tall .ap-placeholder {
+      height: 460px;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+      font-size: .97rem;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .about-expertise {
+      margin-top: 2rem;
+    }
+
+    .ae-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+
+    .ae-list {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+
+    .ae-item {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      padding: .75rem 1rem;
+      background: var(--bg);
+      border-radius: .75rem;
+      border: 1px solid var(--border);
+      font-size: .88rem;
+      color: var(--text);
+      transition: border-color .2s;
+    }
+
+    .ae-item:hover {
+      border-color: var(--orange);
+    }
+
+    .ae-arrow {
+      color: var(--orange);
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    /* EXPERIENCE */
+    #exp {
+      border-top: 1px solid var(--border);
+    }
+
+    .exp-grid {
+      margin-top: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .exp-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 2rem 2.5rem;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--orange), var(--gold2));
+      border-radius: 4px 0 0 4px;
+    }
+
+    .exp-card:hover {
+      border-color: rgba(255, 92, 0, 0.3);
+      transform: translateX(6px);
+      box-shadow: var(--shadow);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .exp-role {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .exp-period {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: .35rem .9rem;
+      border-radius: 2rem;
+      background: rgba(255, 92, 0, 0.08);
+      color: var(--orange);
+      border: 1px solid rgba(255, 92, 0, 0.2);
+      white-space: nowrap;
+    }
+
+    .exp-company {
+      font-size: .88rem;
+      color: var(--blue);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .exp-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .exp-points li {
+      font-size: .87rem;
+      color: var(--muted);
+      line-height: 1.7;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .exp-points li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .exp-points li strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .exp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.25rem;
+    }
+
+    .etag {
+      font-size: .7rem;
+      padding: .28rem .75rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+
+    .etag-o {
+      background: rgba(255, 92, 0, 0.1);
+      color: var(--orange);
+      border: 1px solid rgba(255, 92, 0, 0.2);
+    }
+
+    .etag-b {
+      background: rgba(26, 111, 255, 0.08);
+      color: var(--blue);
+      border: 1px solid rgba(26, 111, 255, 0.15);
+    }
+
+    .etag-t {
+      background: rgba(0, 201, 177, 0.08);
+      color: var(--teal);
+      border: 1px solid rgba(0, 201, 177, 0.2);
+    }
+
+    /* RESULTS */
+    #results {
+      background: var(--dark);
+      border-top: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    #results .sec-title {
+      color: #fff;
+    }
+
+    #results .sec-label {
+      color: var(--gold2);
+    }
+
+    #results .sec-label::before {
+      background: var(--gold2);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .result-card {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      text-align: center;
+      transition: border-color .3s, transform .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-card::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 92, 0, 0.12) 0%, transparent 70%);
+    }
+
+    .result-card:hover {
+      border-color: rgba(255, 92, 0, 0.4);
+      transform: translateY(-6px);
+    }
+
+    .rc-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .rc-num {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--orange), var(--gold2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: .25rem;
+    }
+
+    .rc-label {
+      font-size: .82rem;
+      color: rgba(255, 255, 255, .5);
+      line-height: 1.5;
+    }
+
+    .rc-brand {
+      font-size: .72rem;
+      color: rgba(255, 255, 255, .3);
+      margin-top: .5rem;
+      font-style: italic;
+    }
+
+    /* LINKEDIN POSTS — THOUGHT LEADERSHIP */
+    #thoughts {
+      border-top: 1px solid var(--border);
+    }
+
+    .thoughts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .thought-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 1.75rem;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .thought-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(255, 92, 0, .1);
+    }
+
+    .tc-tag {
+      display: inline-block;
+      font-size: .65rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: .25rem .75rem;
+      border-radius: 2rem;
+      background: rgba(255, 92, 0, .08);
+      color: var(--orange);
+      border: 1px solid rgba(255, 92, 0, .2);
+      align-self: flex-start;
+    }
+
+    .tc-headline {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--dark);
+    }
+
+    .tc-body {
+      font-size: .84rem;
+      color: var(--muted);
+      line-height: 1.75;
+      flex: 1;
+    }
+
+    .tc-meta {
+      font-size: .75rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: .75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tc-reactions {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    /* SKILLS */
+    #skills-sec {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 3.5rem;
+    }
+
+    .skill-group {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 2rem;
+    }
+
+    .sg-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .sg-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .skill-row {
+      margin-bottom: 1.1rem;
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: .4rem;
+    }
+
+    .skill-name {
+      font-size: .85rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .skill-level {
+      font-size: .75rem;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .skill-track {
+      height: 5px;
+      background: var(--bg);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .skill-bar {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--gold2));
+    }
+
+    .platforms-grid {
+      margin-top: 3rem;
+    }
+
+    .pg-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      color: var(--dark);
+    }
+
+    .platform-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+    }
+
+    .pchip {
+      padding: .45rem 1rem;
+      border-radius: 2rem;
+      font-size: .8rem;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: all .2s;
+    }
+
+    .pchip:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: rgba(255, 92, 0, .04);
+    }
+
+    .pchip.highlight {
+      background: rgba(255, 92, 0, .08);
+      border-color: rgba(255, 92, 0, .3);
+      color: var(--orange);
+    }
+
+    /* TOOLS */
+    .tools-section {
+      margin-top: 3rem;
+    }
+
+    .tool-cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: .75rem;
+      margin-top: 1.25rem;
+    }
+
+    .tool-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 1rem;
+      padding: .85rem;
+      text-align: center;
+      transition: all .2s;
+    }
+
+    .tool-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-3px);
+    }
+
+    .tc-name {
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .tc-prof {
+      font-size: .65rem;
+      color: var(--muted);
+      margin-top: .2rem;
+    }
+
+    /* CERTS */
+    #certs-sec {
+      border-top: 1px solid var(--border);
+    }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 3.5rem;
+    }
+
+    .cert-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 1.75rem;
+      transition: all .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cert-card::after {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 92, 0, .08) 0%, transparent 70%);
+    }
+
+    .cert-card:hover {
+      border-color: rgba(255, 92, 0, .35);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .cert-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: .75rem;
+      background: linear-gradient(135deg, var(--orange), var(--gold2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .cert-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      margin-bottom: .35rem;
+      color: var(--dark);
+    }
+
+    .cert-issuer {
+      font-size: .78rem;
+      color: var(--blue);
+      font-weight: 600;
+      margin-bottom: .25rem;
+    }
+
+    .cert-date {
+      font-size: .72rem;
+      color: var(--muted);
+    }
+
+    /* CONTACT */
+    #contact-sec {
+      background: var(--dark);
+    }
+
+    #contact-sec .sec-title {
+      color: #fff;
+    }
+
+    #contact-sec .sec-label {
+      color: var(--gold2);
+    }
+
+    #contact-sec .sec-label::before {
+      background: var(--gold2);
+    }
+
+    #contact-sec .sec-sub {
+      color: rgba(255, 255, 255, .5);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3.5rem;
+      align-items: start;
+    }
+
+    .contact-left {}
+
+    .contact-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .cc {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 1rem;
+      padding: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color .2s, background .2s;
+    }
+
+    .cc:hover {
+      border-color: var(--orange);
+      background: rgba(255, 92, 0, .06);
+    }
+
+    .cc-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: .75rem;
+      background: linear-gradient(135deg, var(--orange), var(--gold2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .cc-label {
+      font-size: .72rem;
+      color: rgba(255, 255, 255, .4);
+      margin-bottom: .15rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .cc-val {
+      font-size: .92rem;
+      color: rgba(255, 255, 255, .9);
+      font-weight: 500;
+    }
+
+    .contact-right {}
+
+    .strengths-title {
+      font-family: 'Clash Display', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+    .strengths-list {
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+    }
+
+    .strength-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: .85rem;
+      transition: border-color .2s;
+    }
+
+    .strength-item:hover {
+      border-color: rgba(255, 92, 0, .3);
+    }
+
+    .si-bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .si-text {
+      font-size: .87rem;
+      color: rgba(255, 255, 255, .7);
+      line-height: 1.4;
+    }
+
+    .connect-box {
+      margin-top: 2.5rem;
+      background: linear-gradient(135deg, var(--orange), var(--gold2));
+      border-radius: 1.5rem;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .connect-box p {
+      color: rgba(255, 255, 255, .85);
+      font-size: .9rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .connect-box a {
+      display: inline-block;
+      padding: .75rem 2rem;
+      background: rgba(255, 255, 255, .15);
+      border: 2px solid rgba(255, 255, 255, .5);
+      color: #fff;
+      border-radius: .6rem;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: .9rem;
+      transition: all .2s;
+      backdrop-filter: blur(10px);
+    }
+
+    .connect-box a:hover {
+      background: rgba(255, 255, 255, .25);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(255, 255, 255, .06);
+      padding: 1.75rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'Clash Display', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--orange);
+    }
+
+    .footer-text {
+      font-size: .78rem;
+      color: rgba(255, 255, 255, .3);
+    }
+
+    /* CANVAS */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .4;
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--orange);
+      border-radius: 3px;
+    }
+
+    @media(max-width:960px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 6rem 1.5rem 3rem;
+      }
+
+      .hero-right {
+        display: none;
+      }
+
+      .about-grid,
+      .skills-layout,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .results-grid,
+      .thoughts-grid,
+      .certs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tool-cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .sw {
+        padding: 3.5rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="cur"></div>
+  <div id="cur-ring"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav>
+    <div class="nav-logo">Akshat Amitra Singh</div>
+    <ul class="nav-links">
+      <li><a href="#about-sec">About</a></li>
+      <li><a href="#exp">Experience</a></li>
+      <li><a href="#thoughts">Insights</a></li>
+      <li><a href="#skills-sec">Skills</a></li>
+      <li><a href="#contact-sec">Contact</a></li>
+    </ul>
+    <a href="mailto:akkashyap1104@gmail.com" class="nav-cta">Hire Me</a>
+  </nav>
+
+  <section style="position:relative;z-index:1;">
+    <div id="hero">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <div class="hero-eyebrow-dot"></div>
+          <span>Open to new opportunities</span>
+        </div>
+        <h1 class="hero-name">
+          Marketplace<br><span class="accent">Growth</span><br>Specialist
+        </h1>
+        <p class="hero-title"><strong>Akshat Amitra Singh</strong> · Ecommerce Manager · Delhi, India</p>
+        <p class="hero-desc">I help brands win on marketplaces — not just list products, but systematically scale
+          revenue while maintaining profitable unit economics. 8+ years across Amazon, Flipkart, Myntra & 10+ platforms.
+        </p>
+        <div class="hero-btns">
+          <a href="#exp" class="btn-a">View Experience</a>
+          <a href="#contact-sec" class="btn-b">Let's Connect →</a>
+        </div>
+        <div class="hero-metrics">
+          <div class="hm">
+            <div class="hm-num">₹7.16Cr+</div>
+            <div class="hm-label">Attributed<br>Sales</div>
+          </div>
+          <div class="hm">
+            <div class="hm-num">11x</div>
+            <div class="hm-label">ROAS<br>Achieved</div>
+          </div>
+          <div class="hm">
+            <div class="hm-num">64%</div>
+            <div class="hm-label">QoQ Revenue<br>Growth</div>
+          </div>
+          <div class="hm">
+            <div class="hm-num">8+</div>
+            <div class="hm-label">Years<br>Experience</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="photo-frame">
+          <div class="photo-bg-shape"></div>
+          <div class="photo-main">
+            <img src="porfolio_img.png" alt="Akshat Amitra Singh" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;">
+          </div>
+          <div class="photo-badge">
+            <div class="pb-icon">🏆</div>
+            <div>
+              <div class="pb-num">11x ROAS</div>
+              <div class="pb-label">Grand Pitstop</div>
+            </div>
+          </div>
+          <div class="photo-badge2">
+            <div class="pb2-num">₹7.16Cr</div>
+            <div class="pb2-label">Sales Driven</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap" style="position:relative;z-index:1;">
+    <div class="marquee-track" id="marquee">
+      <span>Amazon SP Campaigns</span><span>DSP Strategy</span><span>Sponsored TV (STV)</span><span>Flipkart
+        Alpha</span><span>Catalog Optimization</span><span>Full-Funnel Growth</span><span>11x ROAS</span><span>₹7.16Cr+
+        Sales</span><span>64% QoQ Growth</span><span>TACOS Optimization</span><span>Organic Rank
+        Strategy</span><span>Marketplace Excellence</span><span>Amazon SP Campaigns</span><span>DSP
+        Strategy</span><span>Sponsored TV (STV)</span><span>Flipkart Alpha</span><span>Catalog
+        Optimization</span><span>Full-Funnel Growth</span><span>11x ROAS</span><span>₹7.16Cr+ Sales</span>
+    </div>
+  </div>
+
+  <section id="about-sec">
+    <div class="sw">
+
+      <p class="sec-label">About Me</p>
+
+      <h2 class="sec-title">
+        I Build Systems That Scale Marketplace Revenue
+      </h2>
+
+      <div class="about-grid">
+
+        <div class="about-text">
+
+          <p>
+            Over 8 years, I've managed marketplace growth for Seagate,
+            Setu Nutrition, Niine, Aimil and Grand Pitstop across
+            Amazon, Flipkart, Myntra and 10+ platforms.
+          </p>
+
+          <p>
+            I combine performance advertising, catalog systems and
+            profit-led scaling frameworks to produce measurable growth.
+          </p>
+
+          <p>
+            I don't run ads. I build revenue engines.
+          </p>
+
+          <div class="about-expertise">
+
+            <p class="ae-title">Core Expertise</p>
+
+            <div class="ae-list">
+              <div class="ae-item">Amazon Ads Ecosystem</div>
+              <div class="ae-item">Full Funnel Growth</div>
+              <div class="ae-item">Catalog Optimization</div>
+              <div class="ae-item">Launch & Ranking Strategy</div>
+              <div class="ae-item">₹30L+ Budget Management</div>
+              <div class="ae-item">Cross Marketplace Scaling</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="exp" style="position:relative;z-index:1;">
+    <div class="sw">
+      <p class="sec-label reveal">Work History</p>
+      <h2 class="sec-title reveal">8 Years of Marketplace<br>Growth Execution</h2>
+
+      <div class="exp-grid">
+
+        <div class="exp-card reveal">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Marketing Manager</div>
+              <div class="exp-company">Adsgrove Digital Private Limited · Gurugram</div>
+            </div>
+            <div class="exp-period">May 2025 – Present</div>
+          </div>
+          <ul class="exp-points">
+            <li>Architected full-funnel growth frameworks covering discovery → ranking → conversion → retention for
+              <strong>Seagate, GPS, Spin Bot & Setu Nutrition</strong>
+            </li>
+            <li>Delivered <strong>64% QoQ revenue growth</strong> with 40% ROAS improvement during OND'25 for Seagate
+              through profit-first scaling strategy</li>
+            <li>Generated <strong>₹7.16 Cr+ in attributed sales</strong> with blended ACOS ~9% and ~4.1% CVR during peak
+              festive periods</li>
+            <li>Achieved <strong>11x ROAS for Grand Pitstop</strong> while keeping TACOS ~9% and improving organic
+              contribution to 53%+</li>
+            <li>Launched <strong>Sponsored TV (STV) campaigns</strong> as part of integrated DSP strategy for
+              incremental reach</li>
+            <li>Implemented Amazon App Live streaming, DSP campaigns, CRM affiliate programs & regional influencer
+              activations</li>
+            <li>Optimized paid-organic mix to <strong>52–54% organic share</strong> during peak months</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="etag etag-o">Amazon DSP</span><span class="etag etag-o">STV Campaigns</span><span
+              class="etag etag-b">Seagate</span><span class="etag etag-b">Grand Pitstop</span><span
+              class="etag etag-t">11x ROAS</span><span class="etag etag-t">₹7.16Cr+ Sales</span>
+          </div>
+        </div>
+
+        <div class="exp-card reveal">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Ecommerce Manager – International Business</div>
+              <div class="exp-company">Repro India Limited · Noida (Hybrid)</div>
+            </div>
+            <div class="exp-period">Sep 2023 – Feb 2026</div>
+          </div>
+          <ul class="exp-points">
+            <li>Scaled B2C revenue for international publishers on Amazon & Flipkart through strategic optimization &
+              advertising</li>
+            <li>EIM integration with partners resulting in <strong>25% increase in Brand Sales Growth</strong></li>
+            <li>Achieved <strong>30% increase in sales within first 6 months</strong> via data-driven performance
+              monitoring</li>
+            <li>Deployed keyword strategy, listing optimization & pricing tactics to maximize product visibility</li>
+            <li>Increased catalog utilization through activation of dormant SKUs and content optimization</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="etag etag-o">Amazon Ads</span><span class="etag etag-b">Flipkart</span><span
+              class="etag etag-t">+25% Brand Growth</span><span class="etag etag-t">+30% Sales</span>
+          </div>
+        </div>
+
+        <div class="exp-card reveal">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Key Account Manager</div>
+              <div class="exp-company">Webdaksha Solutions Pvt. Ltd. · New Delhi</div>
+            </div>
+            <div class="exp-period">Apr 2021 – Sep 2023</div>
+          </div>
+          <ul class="exp-points">
+            <li>Managed end-to-end marketplace growth for <strong>Niine, Aimil, Benny's Bowl</strong> across 12+
+              platforms</li>
+            <li>Managed <strong>₹30L monthly advertising budget</strong> — achieved 5% ACOS for Niine & Aimil</li>
+            <li>Closed <strong>JBP worth ₹6Cr with Flipkart Alpha</strong></li>
+            <li>Onboarding on Seller Flex, Flipkart Smart Fulfillment, FBA & FBF — resulting in <strong>50% improvement
+                in Brand Sales</strong></li>
+            <li>Catalog audits & A+ listing redesign contributing to <strong>20% performance improvement</strong></li>
+            <li>Explored new marketplaces driving <strong>30% overall sales increment</strong> through channel
+              diversification</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="etag etag-o">₹30L Ad Budget</span><span class="etag etag-b">Niine · Aimil</span><span
+              class="etag etag-t">5% ACOS</span><span class="etag etag-t">Flipkart JBP ₹6Cr</span>
+          </div>
+        </div>
+
+        <div class="exp-card reveal">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">Ecommerce Account Manager + Business Development</div>
+              <div class="exp-company">Micra Impex Private Limited · Delhi</div>
+            </div>
+            <div class="exp-period">May 2020 – Mar 2021</div>
+          </div>
+          <ul class="exp-points">
+            <li>Oversaw full ecommerce department — promotional activities, sales campaigns & seasonal planning (BBD,
+              GIF)</li>
+            <li>Appointed new distributors across Uttar Pradesh, Bihar, West Bengal, Telangana, Tamil Nadu, Karnataka,
+              Punjab & Haryana</li>
+            <li>Developed product positioning, core messaging & market-aligned investment strategies</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="etag etag-o">Business Development</span><span class="etag etag-b">7-State
+              Distribution</span><span class="etag etag-t">Seasonal Planning</span>
+          </div>
+        </div>
+
+        <div class="exp-card reveal">
+          <div class="exp-header">
+            <div>
+              <div class="exp-role">E-commerce Executive</div>
+              <div class="exp-company">Micra Impex & Pathways Marketing · Delhi</div>
+            </div>
+            <div class="exp-period">Sep 2018 – Apr 2020</div>
+          </div>
+          <ul class="exp-points">
+            <li>Managed product listings & daily operations across Flipkart, Amazon, Pepperfry & Shopify</li>
+            <li>Executed promotional activities, competitor tracking & pricing analysis</li>
+            <li>Brand registry, inventory management & daily sales reporting</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="etag etag-o">Flipkart</span><span class="etag etag-b">Amazon</span><span
+              class="etag etag-t">Catalog Management</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="results" style="position:relative;z-index:1;">
+    <div class="sw">
+      <p class="sec-label reveal">Measurable Impact</p>
+      <h2 class="sec-title reveal">Results That Speak</h2>
+      <div class="results-grid">
+        <div class="result-card reveal">
+          <div class="rc-icon">🚀</div>
+          <div class="rc-num">64%</div>
+          <div class="rc-label">QoQ Revenue Growth<br>with 40% ROAS Improvement</div>
+          <div class="rc-brand">Seagate · OND'25</div>
+        </div>
+        <div class="result-card reveal">
+          <div class="rc-icon">💰</div>
+          <div class="rc-num">₹7.16Cr+</div>
+          <div class="rc-label">Attributed Sales Generated<br>with ~9% TACOS maintained</div>
+          <div class="rc-brand">Adsgrove Digital Brands</div>
+        </div>
+        <div class="result-card reveal">
+          <div class="rc-icon">📈</div>
+          <div class="rc-num">11x</div>
+          <div class="rc-label">ROAS Achieved<br>53%+ Organic Contribution</div>
+          <div class="rc-brand">Grand Pitstop</div>
+        </div>
+        <div class="result-card reveal">
+          <div class="rc-icon">🎯</div>
+          <div class="rc-num">5%</div>
+          <div class="rc-label">ACOS Achieved on<br>₹30L Monthly Ad Budget</div>
+          <div class="rc-brand">Niine & Aimil</div>
+        </div>
+        <div class="result-card reveal">
+          <div class="rc-icon">⚡</div>
+          <div class="rc-num">50%</div>
+          <div class="rc-label">Sales Improvement via<br>FBA & Seller Flex Onboarding</div>
+          <div class="rc-brand">Webdaksha Brands</div>
+        </div>
+        <div class="result-card reveal">
+          <div class="rc-icon">🤝</div>
+          <div class="rc-num">₹6Cr</div>
+          <div class="rc-label">JBP Deal Closed<br>with Flipkart Alpha</div>
+          <div class="rc-brand">Key Account Management</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="thoughts" style="position:relative;z-index:1;">
+    <div class="sw">
+      <p class="sec-label reveal">LinkedIn Insights</p>
+      <h2 class="sec-title reveal">Thought Leadership</h2>
+      <p class="sec-sub reveal">Real frameworks and strategic insights from the trenches of Indian ecommerce, shared
+        with 592+ followers.</p>
+      <div class="thoughts-grid">
+        <div class="thought-card reveal">
+          <span class="tc-tag">ACOS Strategy</span>
+          <div class="tc-headline">42% ACOS. My client wanted to shut it down. I asked for 2 more weeks.</div>
+          <div class="tc-body">While ACOS was climbing, organic rank moved from position 47 to position 11. The campaign
+            wasn't broken — it was buying rank. Week 9: organic hit position 4. Month 4: ACOS dropped to 22%. TACOS fell
+            from 31% to 17%.</div>
+          <div class="tc-meta"><span>ACOS without organic rank context is a lie.</span><span class="tc-reactions">4
+              reactions</span></div>
+        </div>
+        <div class="thought-card reveal">
+          <span class="tc-tag">Multi-Platform</span>
+          <div class="tc-headline">The biggest myth: "Once we crack Amazon, everything else will follow."</div>
+          <div class="tc-body">Amazon rank doesn't automatically translate to Flipkart authority. Each platform has its
+            own algorithm, customer intent profile, and fulfillment logic. Spreading thin across four platforms with one
+            strategy is not multi-channel growth — it's multi-channel mediocrity.</div>
+          <div class="tc-meta"><span>Each platform is a separate growth problem.</span><span class="tc-reactions">3
+              reactions</span></div>
+        </div>
+        <div class="thought-card reveal">
+          <span class="tc-tag">OND Planning</span>
+          <div class="tc-headline">Most brands lose OND before it even starts. Because they begin planning in July.
+          </div>
+          <div class="tc-body">It's April. And I'm already planning for October. Inventory forecasting, catalog gap
+            audit, SP campaign structure review, competitor monitoring — the brands that win OND start when no one else
+            is paying attention.</div>
+          <div class="tc-meta"><span>Starting in July means you're already behind.</span><span class="tc-reactions">5
+              reactions</span></div>
+        </div>
+        <div class="thought-card reveal">
+          <span class="tc-tag">Catalog First</span>
+          <div class="tc-headline">Your ads aren't underperforming. Your catalog is.</div>
+          <div class="tc-body">Main image, title keywords, A+ content, backend search terms, browse node — fix the
+            listing first, then fund the campaign. A well-optimised listing with modest budget outperforms a weak
+            listing with aggressive budget every time.</div>
+          <div class="tc-meta"><span>Fix listing → then fund campaign.</span><span class="tc-reactions">2
+              reactions</span></div>
+        </div>
+        <div class="thought-card reveal">
+          <span class="tc-tag">Organic Rank</span>
+          <div class="tc-headline">Organic rank on Amazon is not free traffic.</div>
+          <div class="tc-body">Organic rank is a function of sales velocity and conversion rate on a keyword. You buy
+            the velocity signal through SP campaigns. The relationship: ads as the engine, organic as the flywheel.
+            TACOS declining while GMV grows is the only signal I trust.</div>
+          <div class="tc-meta"><span>Ads build organic. Never fully stop them.</span><span class="tc-reactions">5
+              reactions</span></div>
+        </div>
+        <div class="thought-card reveal">
+          <span class="tc-tag">Amazon vs Flipkart</span>
+          <div class="tc-headline">"Should we start with Amazon or Flipkart?" My answer is never the same.</div>
+          <div class="tc-body">Category, margin structure, brand stage — three things most people don't think about
+            before picking. Default recommendation: Start on Amazon, build rank & reviews for 90 days, then use that
+            proof of concept to negotiate better Flipkart terms.</div>
+          <div class="tc-meta"><span>Depth on one beats thin presence on three.</span><span class="tc-reactions">11
+              reactions</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills-sec" style="position:relative;z-index:1;">
+    <div class="sw">
+      <p class="sec-label reveal">Expertise</p>
+      <h2 class="sec-title reveal">Skills & Proficiency</h2>
+      <div class="skills-layout">
+        <div class="skill-group reveal">
+          <div class="sg-title">
+            <div class="sg-dot"></div>Core Ecommerce Skills
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-name">E-commerce Strategy</span><span
+                class="skill-level">Excellent</span></div>
+            <div class="skill-track">
+              <div class="skill-bar" style="width:96%"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-name">Amazon Advertising (SP/SB/DSP/STV)</span><span
+                class="skill-level">Excellent</span></div>
+            <div class="skill-track">
+              <div class="skill-bar" style="width:95%"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-name">Catalog Optimization</span><span
+                class="skill-level">Excellent</span></div>
+            <div class="skill-track">
+              <div class="skill-bar" style="width:93%"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-name">Account Development & Management</span><span
+                class="skill-level">Very Good</span></div>
+            <div class="skill-track">
+              <div class="skill-bar" style="width:86%"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-name">Quick Commerce</span><span class="skill-level">Very
+                Good</span></div>
+            <div class="skill-track">
+              <div class="skill-bar" style="width:83%"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-name">Marketing Management</span><span class="skill-level">Very
+                Good</span></div>
+            <div class="skill-track">
+              <div class="skill-bar" style="width:85%"></div>
+            </div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-top"><span class="skill-name">New Business Development</span><span
+                class="skill-level">Good</span></div>
+            <div class="skill-track">
+              <div class="skill-bar" style="width:72%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <div class="sg-title">
+            <div class="sg-dot" style="background:var(--blue)"></div>Tools & Software
+          </div>
+          <div class="tool-cards" style="grid-template-columns:repeat(2,1fr);margin-top:0;">
+            <div class="tool-card">
+              <div class="tc-name">Helium 10</div>
+              <div class="tc-prof">Very Good</div>
+            </div>
+            <div class="tool-card">
+              <div class="tc-name">Amazon Pi</div>
+              <div class="tc-prof">Very Good</div>
+            </div>
+            <div class="tool-card">
+              <div class="tc-name">Microsoft Excel</div>
+              <div class="tc-prof">Very Good</div>
+            </div>
+            <div class="tool-card">
+              <div class="tc-name">PowerPoint</div>
+              <div class="tc-prof">Very Good</div>
+            </div>
+            <div class="tool-card">
+              <div class="tc-name">Unicommerce</div>
+              <div class="tc-prof">Good</div>
+            </div>
+            <div class="tool-card">
+              <div class="tc-name">Box Insights</div>
+              <div class="tc-prof">Good</div>
+            </div>
+            <div class="tool-card">
+              <div class="tc-name">Syncentric</div>
+              <div class="tc-prof">Good</div>
+            </div>
+            <div class="tool-card">
+              <div class="tc-name">Octaparse</div>
+              <div class="tc-prof">Good</div>
+            </div>
+            <div class="tool-card">
+              <div class="tc-name">Canva</div>
+              <div class="tc-prof">Good</div>
+            </div>
+            <div class="tool-card">
+              <div class="tc-name">Data Studio</div>
+              <div class="tc-prof">Learning</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="platforms-grid reveal">
+        <p class="pg-title">Marketplaces I've Scaled Brands On</p>
+        <div class="platform-chips">
+          <span class="pchip highlight">Amazon India</span>
+          <span class="pchip highlight">Flipkart</span>
+          <span class="pchip highlight">Myntra</span>
+          <span class="pchip highlight">FirstCry</span>
+          <span class="pchip highlight">Purplle</span>
+          <span class="pchip">Supertails</span>
+          <span class="pchip">Healthkart</span>
+          <span class="pchip">NetMeds</span>
+          <span class="pchip">1Mg</span>
+          <span class="pchip">Big Basket</span>
+          <span class="pchip">Ajio</span>
+          <span class="pchip">Snapdeal</span>
+          <span class="pchip">FYND</span>
+          <span class="pchip">Trell</span>
+          <span class="pchip">Pepperfry</span>
+          <span class="pchip">Shopify</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs-sec" style="position:relative;z-index:1;">
+    <div class="sw">
+      <p class="sec-label reveal">Credentials</p>
+      <h2 class="sec-title reveal">Certifications & Education</h2>
+      <div class="certs-grid">
+        <div class="cert-card reveal">
+          <div class="cert-badge">🎯</div>
+          <div class="cert-title">Amazon Sponsored Ads Certification</div>
+          <div class="cert-issuer">Amazon Advertising India</div>
+          <div class="cert-date">May 2025 · Credential ID: 5077226</div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-badge">🎯</div>
+          <div class="cert-title">Amazon Sponsored Ads Certification</div>
+          <div class="cert-issuer">Amazon Advertising India</div>
+          <div class="cert-date">August 2024</div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-badge">🛒</div>
+          <div class="cert-title">Flipkart Advertising Certification</div>
+          <div class="cert-issuer">Flipkart</div>
+          <div class="cert-date">September 2023</div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-badge">💄</div>
+          <div class="cert-title">Purplle Ads Certification</div>
+          <div class="cert-issuer">Purplle</div>
+          <div class="cert-date">September 2022</div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-badge">📊</div>
+          <div class="cert-title">Google Analytics IQ</div>
+          <div class="cert-issuer">Google</div>
+          <div class="cert-date">April 2020</div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-badge">📋</div>
+          <div class="cert-title">Advanced Excel Certification</div>
+          <div class="cert-issuer">Certification Body</div>
+          <div class="cert-date">April 2020</div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-badge">🎓</div>
+          <div class="cert-title">BA (Hons) Psychology</div>
+          <div class="cert-issuer">Delhi University · Keshav Mahavidyalaya</div>
+          <div class="cert-date">2015 – 2018</div>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-badge">💻</div>
+          <div class="cert-title">Basic Computer Course</div>
+          <div class="cert-issuer">Certification Body</div>
+          <div class="cert-date">April 2020</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact-sec" style="position:relative;z-index:1;">
+    <div class="sw">
+      <p class="sec-label reveal">Get In Touch</p>
+      <h2 class="sec-title reveal">Let's Build Something<br>Impactful Together</h2>
+      <p class="sec-sub reveal">Open to opportunities in ecommerce management, marketplace growth strategy, and
+        performance marketing leadership.</p>
+      <div class="contact-layout">
+        <div class="contact-left reveal">
+          <div class="contact-cards">
+            <a class="cc" href="tel:8700201821">
+              <div class="cc-icon">📞</div>
+              <div>
+                <div class="cc-label">Phone</div>
+                <div class="cc-val">870-020-1821</div>
+              </div>
+            </a>
+            <a class="cc" href="mailto:akkashyap1104@gmail.com">
+              <div class="cc-icon">✉️</div>
+              <div>
+                <div class="cc-label">Email</div>
+                <div class="cc-val">akkashyap1104@gmail.com</div>
+              </div>
+            </a>
+            <a class="cc" href="https://www.linkedin.com/in/akshat-amitra-singh-931a75164/" target="_blank">
+              <div class="cc-icon">💼</div>
+              <div>
+                <div class="cc-label">LinkedIn</div>
+                <div class="cc-val">akshat-amitra-singh · 592 followers</div>
+              </div>
+            </a>
+            <div class="cc">
+              <div class="cc-icon">📍</div>
+              <div>
+                <div class="cc-label">Location</div>
+                <div class="cc-val">Delhi, India — 110041</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-right reveal">
+          <div class="strengths-title">Key Attributes</div>
+          <div class="strengths-list">
+            <div class="strength-item">
+              <div class="si-bullet"></div>
+              <div class="si-text">Systematic, solution-oriented approach to marketplace challenges</div>
+            </div>
+            <div class="strength-item">
+              <div class="si-bullet"></div>
+              <div class="si-text">Strong negotiation & commercial acumen</div>
+            </div>
+            <div class="strength-item">
+              <div class="si-bullet"></div>
+              <div class="si-text">Creative inclination to drive business growth</div>
+            </div>
+            <div class="strength-item">
+              <div class="si-bullet"></div>
+              <div class="si-text">Continuous learner with ownership mindset</div>
+            </div>
+            <div class="strength-item">
+              <div class="si-bullet"></div>
+              <div class="si-text">Demonstrable adaptability across brands & categories</div>
+            </div>
+            <div class="strength-item">
+              <div class="si-bullet"></div>
+              <div class="si-text">Collaborative teamwork & strong relationship building</div>
+            </div>
+          </div>
+          <div class="connect-box">
+            <p>Always interested in connecting with others working on marketplace growth, performance marketing, and
+              ecommerce strategy.</p>
+            <a href="https://www.linkedin.com/in/akshat-amitra-singh-931a75164/" target="_blank">Connect on LinkedIn
+              →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Akshat Amitra Singh</div>
+    <div class="footer-text">© 2025 · Marketplace Growth Specialist · Delhi, India</div>
+    <div class="footer-text" style="color:rgba(255,255,255,.2);">akkashyap1104@gmail.com</div>
+  </footer>
+
+  <script>
+    // Cursor
+    const cur = document.getElementById('cur'), ring = document.getElementById('cur-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx + 'px'; cur.style.top = my + 'px'; });
+    (function loop() { rx += (mx - rx) * .12; ry += (my - ry) * .12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(loop); })();
+    document.querySelectorAll('a,button,.btn-a,.btn-b,.nav-cta').forEach(el => {
+      el.addEventListener('mouseenter', () => { cur.style.width = '20px'; cur.style.height = '20px'; ring.style.width = '55px'; ring.style.height = '55px'; });
+      el.addEventListener('mouseleave', () => { cur.style.width = '10px'; cur.style.height = '10px'; ring.style.width = '36px'; ring.style.height = '36px'; });
+    });
+
+    // Canvas — subtle warm particles
+    const cv = document.getElementById('bg-canvas'), ctx = cv.getContext('2d');
+    let W, H, pts = [];
+    function resize() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+    resize(); window.addEventListener('resize', resize);
+    class P { constructor() { this.reset(); } reset() { this.x = Math.random() * W; this.y = Math.random() * H; this.vx = (Math.random() - .5) * .25; this.vy = (Math.random() - .5) * .25; this.r = Math.random() * 1.2 + .4; this.a = Math.random() * .3 + .05; } }
+    for (let i = 0; i < 80; i++)pts.push(new P());
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      pts.forEach(p => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W || p.y < 0 || p.y > H) p.reset();
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,92,0,${p.a})`; ctx.fill();
+      });
+      for (let i = 0; i < pts.length; i++)for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < 100) { ctx.strokeStyle = `rgba(255,140,0,${.08 * (1 - d / 100)})`; ctx.lineWidth = .5; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke(); }
+      }
+      requestAnimationFrame(frame);
+    }
+    frame();
+
+    // About photos
+    const aboutPhotos = [
+      { el: 0, src: '/mnt/user-data/uploads/WhatsApp_Image_2026-04-27_at_5_50_13_PM__1_.jpeg' },
+      { el: 1, src: '/mnt/user-data/uploads/WhatsApp_Image_2026-04-27_at_5_50_14_PM.jpeg' },
+      { el: 2, src: '/mnt/user-data/uploads/WhatsApp_Image_2026-04-27_at_5_50_12_PM.jpeg' },
+    ];
+    const aps = document.querySelectorAll('.ap');
+    aboutPhotos.forEach(p => {
+      if (aps[p.el]) {
+        aps[p.el].innerHTML = `<img src="${p.src}" alt="Akshat Singh" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;" onerror="this.style.display='none'">`;
+      }
+    });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }), { threshold: .08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+
+</html>
